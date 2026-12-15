@@ -161,7 +161,7 @@ time_t getOffset()
     time_t off = 0;
 #ifdef UTC_ENABLE
     char a[100];
-    if (!access("/nvram/ETHWAN_ENABLE", 0))
+    if (!access("/nvram/ETHWAN_ENABLE", 0) || !access("/nvram/PON_GATEWAY", 0))
     {
        off = getTimeOffsetFromSysevent("ipv6-timeoffset",6);
        if(off != -1)

@@ -150,7 +150,8 @@ time_t getOffset()
     char a[100];
     char *pTimeOffset = a;
 
-    if(access("/nvram/ETHWAN_ENABLE", 0))
+    if (access("/nvram/ETHWAN_ENABLE", F_OK) != 0 &&
+        access("/nvram/PON_GATEWAY", F_OK) != 0)
     {
         if( platform_hal_getTimeOffSet(pTimeOffset) == RETURN_OK )
 	{
